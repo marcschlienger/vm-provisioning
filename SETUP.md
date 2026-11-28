@@ -768,6 +768,18 @@ incus exec <vm-name> -- /usr/local/sbin/install-t3-code
 incus exec <vm-name> -- systemctl restart t3code
 ```
 
+### 3.6 Reviewing agent output on a tablet
+
+Agents work in repositories bind-mounted from `GIT_REPOS_ROOT`, so the PDFs they
+compile are ordinary files on the host. To review them on an iPad before deciding
+what to keep, mount the host in the Files app with an SSH-files app and open the
+PDFs from there. Decide in the repository on the host: `git diff` to inspect,
+`git restore` or `git clean` to discard, then commit and push with your own
+credentials.
+
+Files inside a T3 Code worktree live under the VM's `~/.t3` and are not on the
+host. Run the agent in the project directory if you want its output there.
+
 ---
 
 ## 4. VM State and Backups
